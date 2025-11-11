@@ -1,14 +1,3 @@
-<!DOCTYPE html>
-
-<head>
-    
-    <title>Ejercicio 12 - Alumnos aprobados</title>
-
-</head>
-
-<body>
-
-    <h3>Alumnos aprobados:</h3>
 
 <?php
    
@@ -33,8 +22,5 @@
             }
     }
 
-            echo "</ul>";
 
-    ?>
-</body>
-</html>
+?>

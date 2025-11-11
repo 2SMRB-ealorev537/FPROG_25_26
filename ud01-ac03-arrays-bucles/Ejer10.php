@@ -1,3 +1,10 @@
+<?php
+
+
+    $colores= ["Rojo", "Verde", "Azul", "Amarillo", "Naranja", "Morado"] ;
+
+?>
+
 <!DOCTYPE html>
 
     <head>
@@ -10,21 +17,14 @@
 
         <h3> Lista de colores: </h3>
 
-        <?php
+        <ul>
 
-            $colores= ["Rojo", "Verde", "Azul", "Amarillo", "Naranja", "Morado"] ;
+            <?php= foreach ($colores as $color): { ?>
+                <li><?$color?></li>
 
-            echo "<ul>";
+            <?php= endforeach; ?>
 
-            foreach ($colores as $color) {
-
-                echo "<li>$color</li>"; 
-
-            }
-
-                echo "</ul>" ;
-
-        ?>
+        </ul>
 
 
     </body>

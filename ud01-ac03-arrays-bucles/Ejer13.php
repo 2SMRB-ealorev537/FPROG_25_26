@@ -24,9 +24,11 @@
 
 <body>
 
-        <h3>Lista de productos y precios:</h3>
+    <h3>Lista de productos y precios:</h3>
 
-    <?php
+
+
+<?php
 
         $productos = [
 
@@ -36,19 +38,23 @@
             "Queso" => 3.80,
             "Mantequilla" => 1.75,
             "Yogur" => 1.10
-    ];
+        ];
 
-            echo "<table>";
+
+
+
+
+echo "<table>";
             echo "<tr> <th> Producto </th> <th> Precio (€) </th> </tr>";
 
-        foreach ($productos as $producto => $precio) {
+            foreach ($productos as $producto => $precio) {
 
              echo "<tr><td>$producto</td><td>$precio €</td></tr>";
             }
 
             echo "</table>";
 
-    ?>
+?>
 
 </body>
 </html>

@@ -1,3 +1,11 @@
+<?php
+
+    $videojuegos = ["The Legend of Zelda", "Minecraft", "Fortnite", "GTA VI", "Mario Kart", "Call of Duty"]; 
+
+
+?>
+
+
 <!DOCTYPE html>
 
 <head>
@@ -10,18 +18,17 @@
 
     <h3>Lista de videojuegos:</h3>
 
-    <?php
+   
+    <ul>
 
-         $videojuegos = ["The Legend of Zelda", "Minecraft", "Fortnite", "GTA VI", "Mario Kart", "Call of Duty"];
+        <?php foreach ($videojuegos as $juego): ?>
 
-            echo "<ul>";
+            <li><?= $juego ?></li>
 
-        foreach ($videojuegos as $juego) {
+            <?php endforeach; ?>
+            
 
-            echo "<li>$juego</li>";
-            }
+    </ul>
 
-             echo "</ul>";
-    ?>
 </body>
 </html>

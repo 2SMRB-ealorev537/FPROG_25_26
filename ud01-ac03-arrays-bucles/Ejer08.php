@@ -1,16 +1,3 @@
-<!DOCTYPE html>
-
-<html lang="es">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <title>Tabla de multiplicar</title>
-
-</head>
-
-<body>
 
 <?php
 
@@ -24,6 +11,3 @@
     }
     
 ?>
-
-</body>
-</html>

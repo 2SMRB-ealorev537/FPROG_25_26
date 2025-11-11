@@ -1,17 +1,22 @@
+<?php
+
+    $meses = ["enero","febrero","marzo","abril","mayo",
+        "junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+
+?>
 
 <!DOCTYPE html>
 
-    <html>
-    <body>
-    <?php
+    <head> 
 
-        $meses = ["enero","febrero","marzo","abril","mayo",
-        "junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-        
-        $num = 1;
+        <title>Ejercicio 1 arrays y bucles</title>
+
+    </head>
+
+    <body>
     
-        echo "<h1>El mes seleccionado es " . strtoupper($meses[$num]) . "</h1>";
+        <h1>El mes seleccionado es <?= strtoupper($meses[1])?> </h1>
     
-    ?>
     </body>
     </html>
