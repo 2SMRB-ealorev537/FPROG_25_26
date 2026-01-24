@@ -2,81 +2,83 @@
 include "data.php";
 
 
-//$viajeencontrado = null (array vacio)
-$viajeencontrado= [];
+$viajeEncontrado = null;
 
-//compruebo si existe
-if(isset($_GET["id"])) {
-    $id=$_GET["id"]; //envio los datos
+/* Comprobamos si llega el id por GET */
+if (isset($_GET["id"])) {
+    $id = $_GET["id"];
 
-   //busco los datos
-    foreach ($viajes as $viaje){
-        if($viaje["id"] == $id){
-            $viajeencontrado = $viaje;
+    /* Buscamos el viaje en el array */
+    foreach ($viajes as $viaje) {
+        if ($viaje["id"] == $id) {
+            $viajeEncontrado = $viaje;
+            break; // paramos cuando lo encontramos
         }
-
     }
 }
-
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalles del viaje</title>
-    <link rel= "stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-    <div class="contenedor">
-        <h1>Detalle del viaje</h1>
+<div class="contenedor">
+    <h1 class="titulo">Detalle del viaje</h1>
 
-           <?php if(!isset($_GET["id"])): ?>
-             <!-- Aqui indicamos el mensaje cuando no se ha enviado el id -->
-                 <div class="mensaje-error"> No se ha indicado ningun viaje </div>
-                 <p><a class="boton" href="index.php">Volver</a></p>
+    <?php if ($viajeEncontrado === null): ?>
+        <!-- Mensaje de error si no hay id o no existe el viaje -->
+        <div class="mensaje mensaje-error">
+            Viaje no encontrado
+        </div>
+        <p><a class="boton" href="index.php">Volver</a></p>
 
-             <?php else: ?>
-            <!-- Aqui indicamos la información del viaje cuando se encuentra -->
-               <div class="tarjeta">
-                    <img class="imagen" src="lisboa"<?= $viajeencontrado["imagen"] ?>">
-                    <p class="texto"><strong>Destino:</strong> <?= $viajeencontrado["destino"] ?> (<?= $viajeencontrado["pais"] ?>)</p>
-                    <p class="texto"><strong>Tipo:</strong> <?= $viajeencontrado["tipo"] ?></p>
-                    <p class="texto"><strong>Duración:</strong> <?= $viajeencontrado["duracion"] ?> días</p>
-                    <p class="texto"><strong>Precio:</strong> <?= $viajeencontrado["precio"] ?> €</p>
-                    <p class="texto"><strong>Plazas:</strong> <?= $viajeencontrado["plazas"] ?></p>
-                    <p class="texto"><?= $viajeencontrado["descripcion"] ?></p>
-                </div>
-            <!-- Aqui indicamos la información para solicitar viaje -->
+    <?php else: ?>
+        <!-- Información del viaje -->
+        <div class="tarjeta">
+            <img class="imagen"
+                 src="img/<?= $viajeEncontrado["imagen"] ?>"
+                 alt="<?= $viajeEncontrado["titulo"] ?>">
 
-                <h2 class="subtitulo">Solicitar viaje</h2>
+            <p class="texto">
+                <strong>Destino:</strong>
+                <?= $viajeEncontrado["destino"] ?> (<?= $viajeEncontrado["pais"] ?>)
+            </p>
 
-                    <form method="POST" action="solicitar.php" class="formulario">
-                        <input type="hidden" name="id" value="<?= $viajeencontrado["id"] ?>">
+            <p class="texto"><strong>Tipo:</strong> <?= $viajeEncontrado["tipo"] ?></p>
+            <p class="texto"><strong>Duración:</strong> <?= $viajeEncontrado["duracion"] ?> días</p>
+            <p class="texto"><strong>Precio:</strong> <?= $viajeEncontrado["precio"] ?> €</p>
+            <p class="texto"><strong>Plazas:</strong> <?= $viajeEncontrado["plazas"] ?></p>
+            <p class="texto"><?= $viajeEncontrado["descripcion"] ?></p>
+        </div>
 
-                        <div class="grupo-formulario">
-                            <label class="etiqueta">Nombre</label>
-                            <input class="campo" type="text" name="nombre" required>
-                        </div>
+        <!-- Formulario de solicitud -->
+        <h2 class="subtitulo">Solicitar viaje</h2>
 
-                        <div class="grupo-formulario">
-                            <label class="etiqueta">Email</label>
-                            <input class="campo" type="email" name="email" required>
-                        </div>
+        <form method="POST" action="solicitar.php" class="formulario">
+            <input type="hidden" name="id" value="<?= $viajeEncontrado["id"] ?>">
 
-                        <button class="boton">Enviar solicitud</button>
-                    </form>
+            <div class="grupo-formulario">
+                <label class="etiqueta">Nombre</label>
+                <input class="campo" type="text" name="nombre" required>
+            </div>
 
-                    <a class="boton" href="index.php">Volver al listado</a>
+            <div class="grupo-formulario">
+                <label class="etiqueta">Email</label>
+                <input class="campo" type="email" name="email" required>
+            </div>
 
-            
-        <?php endif; ?>
-    </div>
+            <button class="boton">Enviar solicitud</button>
+        </form>
 
-</body>
-</html>
-    
+        <a class="boton" href="index.php">Volver al listado</a>
+
+    <?php endif; ?>
+</div>
+
 </body>
 </html>
