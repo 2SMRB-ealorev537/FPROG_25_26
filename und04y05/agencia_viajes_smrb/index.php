@@ -10,7 +10,7 @@
 
             $tiposeleccionado = $_POST["tipo"];
 
-        $viajesfiltrados=[];
+            $viajesfiltrados=[];
 
             foreach ($viajes as $viaje) {
 
@@ -67,14 +67,14 @@
                 <th>Acciones</th>
             </tr>
 
-    <?php foreach ($viajesfiltrados as $v): ?>
+    <?php foreach ($viajesfiltrados as $viaje): ?>
         <tr>
-            <td><?= $v["titulo"] ?></td>
-            <td><?= $v["destino"] ?> (<?= $v["pais"] ?>)</td>
-            <td><?= $v["tipo"] ?></td>
-            <td><?= $v["plazas"] ?></td>
+            <td><?= $viaje["titulo"] ?></td>
+            <td><?= $viaje["destino"] ?> (<?= $viaje["pais"] ?>)</td>
+            <td><?= $viaje["tipo"] ?></td>
+            <td><?= $viaje["plazas"] ?></td>
             <td>
-                 <a class="boton" href="detalle.php?id=<?= $v["id"] ?>">Ver detalle</a>
+                 <a class="boton" href="detalle.php?id=<?= $viaje["id"] ?>">Ver detalle</a>
             </td>
         </tr>
 
