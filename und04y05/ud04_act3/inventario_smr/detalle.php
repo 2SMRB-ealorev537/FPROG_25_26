@@ -63,9 +63,10 @@ if(isset($_GET["id"])){
         <br><br>
         <a class="boton" href="index.php">Volver</a>
 
+        <?php endif; ?>
+
 
 </div>
 
 </body>
 </html>
-

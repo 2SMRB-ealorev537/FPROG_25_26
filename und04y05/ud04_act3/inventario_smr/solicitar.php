@@ -3,9 +3,6 @@ include 'data.php';
 
 $productoEncontrado = null;
 
-/* =========================
-   RECIBIR ID POR URL
-========================= */
 
 if(isset($_GET["id"])){
 
@@ -19,9 +16,7 @@ if(isset($_GET["id"])){
     }
 }
 
-/* =========================
-   PROCESAR FORMULARIO
-========================= */
+
 
 if(isset($_POST["solicitar"])){
 
