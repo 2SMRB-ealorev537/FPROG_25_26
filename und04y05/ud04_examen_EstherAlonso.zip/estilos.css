@@ -1,0 +1,184 @@
+/* ESTILOS PARA PORTAL DEL CARNAVAL */
+
+body {
+    background-color: #f9f9fb;
+    color: #2d3436;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #edf2f7;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.titulo {
+    font-size: 2.5rem;
+    color: #6c5ce7;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.subtitulo {
+    font-size: 1.5rem;
+    color: #2d3436;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #6c5ce7;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* FORMULARIOS */
+.formulario {
+    padding: 25px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.grupo-formulario {
+    margin-bottom: 20px;
+}
+
+.etiqueta {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.campo {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.campo:focus {
+    outline: none;
+    border-color: #6c5ce7;
+}
+
+/* BOTONES */
+.boton {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #6c5ce7;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+.boton:hover {
+    background-color: #a29bfe;
+}
+
+.boton:active {
+    transform: translateY(1px);
+}
+
+/* TABLAS */
+.tabla {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.tabla th {
+    background-color: #f1f5f9;
+    padding: 14px;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #4a5568;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.tabla tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla tr:nth-child(even) {
+    background-color: #fdfdfd;
+}
+
+/* TARJETAS */
+.tarjeta {
+    background-color: #fff;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.imagen {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.texto {
+    margin-bottom: 12px;
+    color: #4a5568;
+}
+
+/* MENSAJES */
+.mensaje {
+    padding: 16px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.mensaje-ok {
+    background-color: #def7ec;
+    color: #03543f;
+    border: 1px solid #84e1bc;
+}
+
+.mensaje-error {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    border: 1px solid #f8b4b4;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 40px 0;
+}
+
+textarea.campo {
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+}
